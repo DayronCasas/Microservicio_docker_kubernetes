@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dayronpersona-api-deployment
+  namespace: dayronpersona-api-ns
+  labels:
+    app: dayronpersona-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dayronpersona-api
+  template:
+    metadata:
+      labels:
+        app: dayronpersona-api
+    spec:
+      containers:
+        - name: dayronpersona-api
+          image: dayroncasas/dayronpersona-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_ENV
+                  name: dayronpersona-api-config
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_VERSION
+                  name: dayronpersona-api-config
+            - name: APP_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: APP_PORT
+                  name: dayronpersona-api-config
+            - name: SECRET_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: dayronpersona-api-secret
+            - name: SECRET_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: dayronpersona-api-secret
